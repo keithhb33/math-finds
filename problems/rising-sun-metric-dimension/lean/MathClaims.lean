@@ -1,1 +1,1 @@
-import MathClaims.RisingSun
+import MathClaims.AllSizes
