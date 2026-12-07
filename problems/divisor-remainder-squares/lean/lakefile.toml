@@ -1,0 +1,9 @@
+name = "divisor-remainder-squares"
+version = "0.1.0"
+defaultTargets = ["DivisorSquares"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "DivisorSquares"

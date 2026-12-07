@@ -1,0 +1,126 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,top=.85in,bottom=.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,xcolor}
+\definecolor{accent}{HTML}{225448}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={Square values of a divisor-remainder sum}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.20}
+\newcommand{\sectionhead}[1]{\par\medskip{\large\bfseries #1}\par\smallskip}
+\newcommand{\qedmark}{\hfill$\square$}
+\newcommand{\divs}{\mathbin{\vert}}
+\begin{document}
+{\small\sffamily\color{accent} MATH FINDS\hfill 6 DECEMBER 2026}\par
+\vspace{.32em}
+{\LARGE\bfseries Square values of a divisor-remainder sum\par}
+\smallskip\hrule\medskip
+
+\textbf{Abstract.}
+For positive integers $x$ and $y$, put
+$S(x,y)=\sum_{d\divs y}(x\bmod d)$, summing over all positive divisors of $y$.
+We prove that every integer $x>13$ admits a choice of $1\le y<x$ for which
+$S(x,y)$ equals $4$ or $9$. This resolves a conjecture posted by
+\textsf{pie} on Mathematics Stack Exchange \cite{pie}. We also establish
+the proposed list of exceptions for $x\ge2$.
+
+\sectionhead{1. Two squares suffice}
+\textbf{Theorem 1.} For every integer $x>13$, there is an integer $y$ with
+$1\le y<x$ and $S(x,y)\in\{4,9\}$.
+
+\textit{Proof.} Put $m=x-4$, so $m>9$. If $y$ divides $m$, then each
+$d\divs y$ also divides $x-4$. Thus $x\bmod d=4\bmod d$. This lets us
+choose $y$ from the factorization of $m$.
+
+\begin{center}
+\begin{tabular}{@{}lclc@{}}
+\toprule
+Condition on $m$ & Choose $y$ & Remainders in increasing divisor order & $S(x,y)$\\
+\midrule
+A prime $p\ge5$ divides $m$ & $p$ & $0,4$ & $4$\\
+$8\divs m$ & $8$ & $0,0,0,4$ & $4$\\
+$27\divs m$ & $27$ & $0,1,4,4$ & $9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each row, $1\le y\le m<x$. The first row is the observation made by
+\textsf{lulu} in a comment on the original question \cite{lulu}.
+To see what remains after all three rows, suppose none applies. Every prime
+factor of $m$ is then $2$ or $3$, and neither $2^3$ nor $3^3$ divides $m$.
+Consequently $m=2^a3^b$ with $0\le a,b\le2$. Among these nine possibilities,
+the only ones greater than $9$ are $12$, $18$, and $36$.
+
+\begin{center}
+\begin{tabular}{@{}rrrlc@{}}
+\toprule
+$m$ & $x$ & $y$ & Positive divisors of $y$ & $S(x,y)$\\
+\midrule
+12 & 16 & 14 & $1,2,7,14$ & $0+0+2+2=4$\\
+18 & 22 & 10 & $1,2,5,10$ & $0+0+2+2=4$\\
+36 & 40 & 38 & $1,2,19,38$ & $0+0+2+2=4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These choices exhaust the remaining cases. Since $4=2^2$ and $9=3^2$, they
+also prove the original assertion that a square with square root at least
+two occurs.\qedmark
+
+\newpage
+\sectionhead{2. The exact exceptions}
+\textbf{Corollary 2.} For $x\ge2$, there exist integers $1\le y<x$ and
+$k\ge2$ with $S(x,y)=k^2$ if and only if
+\[
+ x\notin\{2,3,4,5,6,13\}.
+\]
+
+\textit{Proof.} Theorem 1 covers $x\ge14$. For $7\le x\le12$ the following
+choices give the square $4$.
+\begin{center}
+\begin{tabular}{@{}c@{\qquad}rrrrrr@{}}
+\toprule
+$x$ & 7 & 8 & 9 & 10 & 11 & 12\\
+$y$ & 4 & 6 & 5 & 8 & 4 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For completeness, direct evaluation for each remaining $x$ and every
+$1\le y<x$ gives the following sets. None contains a square greater than one.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$x$ & $\{S(x,y):1\le y<x\}$\\
+\midrule
+$2$ & $\{0\}$\\
+$3,4$ & $\{0,1\}$\\
+$5,6$ & $\{0,1,2\}$\\
+$13$ & $\{0,1,2,3,5,6,7\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This checks both directions. In particular, the threshold $13$ is sharp.\qedmark
+
+\sectionhead{3. Source and formal verification}
+The original post conjectured existence and reported a computational check
+through ten million. Its $x=7$ illustration contains an arithmetic slip:
+$S(7,6)=0+1+1+1=3$. The witness $y=4$ used above gives
+$S(7,4)=0+1+3=4$. The prime-divisor case was recorded in the original
+thread. The cases $8\divs(x-4)$ and $27\divs(x-4)$ complete that argument
+up to three explicit checks. A search through 6 December 2026 located no
+earlier complete proof. The repository records the sources checked.
+
+The accompanying Lean development defines $S$ as a finite sum over the
+positive divisors of $y$. It verifies the construction for arbitrary
+natural $x>13$ and checks the six exceptions on the domain $x\ge2$.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{pie} \textsf{pie}. \emph{Existence of a non-trivial perfect square sum
+of modular remainders over divisors}. Mathematics Stack Exchange, question
+5152147, 18 October 2026. \href{https://math.stackexchange.com/q/5152147}{Original question}.
+\bibitem{lulu} \textsf{lulu}. Comments on question 5152147, 18 October 2026.
+\href{https://math.stackexchange.com/questions/5152147/\#comment11127625_5152147}{Periodicity in $x$};
+\href{https://math.stackexchange.com/questions/5152147/\#comment11127632_5152147}{prime-divisor observation}.
+\end{thebibliography}
+\end{document}
