@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb Z_{\geq 0}}
+\newcommand{\ee}[1]{\binom{#1}{2}}
+\newcommand{\gauss}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}}
+\title{Root-of-unity evaluations and least quasiperiods for partitions with fixed Durfee triangle}
+\author{Research note for \texttt{math-finds}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sharan and Straub asked for root-of-unity evaluations of two polynomial
+families arising from partitions with a prescribed Durfee triangle. They
+predicted their values at $-1$. We prove that for a primitive $m$th root
+$\zeta$, the values in every rank $am+b$, $0\le b<m$, are determined by
+the values in rank $b$. The factors are $(-1)^{a(m-1)}$ for the auxiliary
+numerator and $2^a(-1)^{a(m-1)}$ for the partition numerator. This gives
+the predicted evaluations, determines the derivative of the partition numerator
+at $-1$ in odd rank, and forces specific cyclotomic factors to occur
+with full multiplicity. A count by self-conjugate shapes yields the
+least eventual quasiperiod of the fixed-size counts in rank $k$. It is $\operatorname{lcm}(1,\ldots,k)$, except in rank $3$, where it
+is $3$. The auxiliary counts have least eventual quasiperiod
+$\operatorname{lcm}(1,\ldots,k)$ in every positive rank.
+\end{abstract}
+
+\section{The polynomials and the result}
+
+Let $\delta_s=(s,s-1,\ldots,1)$ for $s\ge1$ and let $\delta_0$ be the
+empty partition. Containment of partitions means containment of their
+left-aligned Ferrers diagrams. The Durfee-triangle size of a partition
+$\lambda$ is the greatest $k$ for which $\delta_k\subseteq\lambda$.
+Write $R_k(n)$ for the number of partitions of $n$ having size $k$ in
+this sense. Put $P_d(q)=\prod_{j=1}^d(1-q^j)$, with $P_0=1$, and
+$e_d=\ee{d}=d(d-1)/2$.
+
+Sharan and Straub \cite{SS} introduced the auxiliary series
+\begin{equation}\label{eq:A}
+ A_d(q)=\sum_{\substack{x_1,\ldots,x_d\in\N\\
+                          x_{i+1}\le x_i+1\ (1\le i<d)}}
+     q^{x_1+\cdots+x_d},\qquad A_0(q)=1.
+\end{equation}
+Their Theorems 3.3 and 4.1 give polynomial numerators
+$\alpha_d,\varphi_k\in\Z[q]$ with
+\begin{equation}\label{eq:original}
+ A_d(q)=\frac{\alpha_d(q)}{P_d(q)},\qquad
+ \sum_{n\ge0}R_k(n)q^n =
+   q^{k(k+1)/2}\frac{\varphi_k(q)}{P_k(q)} .
+\end{equation}
+We take $\alpha_0=\varphi_0=1$. Equation (21) of \cite{SS} expresses
+the second numerator in terms of the first through the identity
+\begin{equation}\label{eq:conv}
+ \varphi_k(q)=\sum_{j=0}^k
+       \gauss{k}{j}_{q}\,q^j\,\alpha_j(q)\alpha_{k-j}(q),
+ \qquad
+ \gauss{k}{j}_{q}=\frac{P_k(q)}{P_j(q)P_{k-j}(q)} .
+\end{equation}
+Here the Gaussian binomial coefficient is a polynomial, so its
+specializations are taken after cancellation. Section 6 of \cite{SS}
+predicts $\alpha_d(-1)=(-1)^{\lfloor d/2\rfloor}$ and gives the resulting
+prediction for $\varphi_k(-1)$. Its odd-rank vanishing was already
+proved in their Lemma 4.2.
+
+\begin{theorem}\label{thm:main}
+Let $m\ge2$ and let $\zeta$ be a primitive complex $m$th root of unity.
+For any integers $a\ge0$ and $0\le b<m$, set $\epsilon=(-1)^{a(m-1)}$.
+Then
+\begin{equation}\label{eq:root}
+ \alpha_{am+b}(\zeta)=\epsilon\,\alpha_b(\zeta),\qquad
+ \varphi_{am+b}(\zeta)=2^a\epsilon\,\varphi_b(\zeta).
+\end{equation}
+\end{theorem}
+
+\section{A finite formula from the last failed staircase row}
+
+For $s\ge0$ put
+$C_s(t)=\sum_{\nu\subseteq\delta_s}t^{|\nu|}$, so $C_0(t)=1$.
+These are finite polynomials in $t$. We use shifted numerators
+$B_d(q)=q^{e_d}\alpha_d(q)$.
+
+\begin{lemma}\label{lem:tail}
+For every $d\ge0$,
+\begin{equation}\label{eq:finite}
+ B_d(q)=1-\sum_{s=0}^{d-2}
+   q^{ds} C_s(q^{-1})\prod_{j=d-s-1}^d(1-q^j),
+\end{equation}
+where the sum is empty for $d=0,1$.
+\end{lemma}
+\begin{proof}
+A partition with at most $d$ parts is represented by a weakly
+decreasing $d$-tuple of nonnegative integers. The change of variables
+$\lambda_i=x_i+d-i$ in \eqref{eq:A} gives precisely the partitions
+satisfying $\lambda_i\ge d-i$ for every $i$. Thus $q^{e_d}A_d$ counts
+partitions with at most $d$ parts containing $\delta_{d-1}$ for
+$d\ge1$. The generating function of all partitions with at most $d$
+parts is $1/P_d$, by taking successive differences
+$\lambda_j-\lambda_{j+1}$ with $\lambda_{d+1}=0$.
+
+For a partition missing the staircase, choose the largest index $i$
+with $\lambda_i<d-i$. Necessarily $i\le d-1$. Put $s=d-i-1$.
+Since $\lambda_{i+1}\ge d-i-1=s$ and $\lambda_i\le s$, the $i$th
+and $(i+1)$st parts both equal $s$. The final $s$ parts form a
+partition $\rho$ inside an $s$-by-$s$ square, with
+$\rho_\ell\ge s-\ell$ for $1\le\ell\le s$. The rotated complement
+$\nu_j=s-\rho_{s+1-j}$ satisfies $\nu_j\le s+1-j$ and so runs
+bijectively through $\nu\subseteq\delta_s$.
+The first $i-1$ parts are arbitrary weakly decreasing parts at least
+$s$. Subtracting $s$ from each gives an unrestricted partition
+$\tau$ with at most $i-1=d-s-2$ parts. The weight of the original
+partition is
+\[
+ |\tau|+(i-1)s+2s+s^2-|\nu|=|\tau|+ds-|\nu|.
+\]
+Conversely, every such pair $(\tau,\nu)$ reconstructs one partition
+with largest failing index $i$. The generating function for this
+disjoint class is $q^{ds}C_s(q^{-1})/P_{d-s-2}(q)$. Subtract these
+classes from $1/P_d$ and multiply by $P_d$ to obtain \eqref{eq:finite}.
+For $d=0,1$ the identity also follows immediately from \eqref{eq:A}.
+\end{proof}
+
+\begin{lemma}\label{lem:reduce}
+If $d=am+b$ as in Theorem~\ref{thm:main}, then
+$B_d(\zeta)=B_b(\zeta)$ and $\alpha_d(\zeta)=\epsilon\alpha_b(\zeta)$.
+\end{lemma}
+\begin{proof}
+For $d\ge m$, each term with $s\ge b-1$ in \eqref{eq:finite} has
+$d-s-1\le am\le d$, so its product contains the zero $1-\zeta^{am}$.
+For the remaining $0\le s\le b-2$, both $\zeta^{ds}$ and every
+factor $1-\zeta^j$ agree with the corresponding terms for $d=b$,
+since $d-b=am$. This proves $B_d(\zeta)=B_b(\zeta)$, also for
+$b=0,1$ when no terms survive. The case $a=0$ is immediate.
+Furthermore $e_{t+m}-e_t=mt+m(m-1)/2$. If $m$ is odd, the exponent
+on the right is divisible by $m$. If $m$ is even, it is congruent
+to $m/2$ modulo $m$, and $\zeta^{m/2}=-1$. In both cases
+$\zeta^{e_d-e_b}=(-1)^{a(m-1)}=\epsilon$, whose inverse equals itself.
+\end{proof}
+
+\paragraph{An equivalent finite formulation by column gaps.}
+The following argument gives a second proof of the equality
+$B_d(\zeta)=B_b(\zeta)$ and describes the finite model used for it.
+Write $g_j=\lambda_j-\lambda_{j+1}$, so $\lambda_i=\sum_{j=i}^d g_j$.
+For an integer $L\ge\max(1,d)$ replace each $g_j$ by
+$h_j=\min(g_j,L)$. All of the inequalities
+$\sum_{j=i}^d g_j\ge d-i$ are preserved under this replacement.
+Multiplication by $P_d(q)$ gives the following normalized weights in
+the $j$th coordinate, given by
+\[
+ w_j(h)=
+ \begin{cases}(1-q^j)q^{jh},&0\le h<L,\\ q^{jL},&h=L.\end{cases}
+\]
+Indeed the second line collects the geometric tail, and the sum of
+all $L+1$ weights is $1$. Consequently $B_d(q)$ is the finite sum
+of $\prod_{j=1}^d w_j(h_j)$ over the capped vectors satisfying the
+staircase inequalities. If $d=am+b$ with $a\ge1$, set $t=am$.
+At $q=\zeta$ the $t$th coordinate has all its weight at $h_t=L$.
+All constraints with $i\le t$ then hold automatically. Independently
+summing the first $t-1$ coordinates contributes $1$. The final
+$b$ coordinates obey precisely the rank-$b$ inequalities and have
+the same weights as in rank $b$ because $\zeta^t=1$. Using
+the same cap $L$ in both dimensions proves the asserted reduction.
+
+\section{The Gaussian convolution}
+
+The usual $q$-Lucas congruence for Gaussian binomial coefficients
+(see, for example, Sagan \cite{Sagan}) takes the following form.
+
+\begin{lemma}[$q$-Lucas specialization]\label{lem:lucas}
+For $k=am+b$ and $j=cm+s$ with $0\le j\le k$ and $0\le b,s<m$,
+\[
+ \gauss{k}{j}_{\zeta}=
+ \begin{cases}
+ \binom ac\gauss{b}{s}_{\zeta}, & s\le b,\\
+ 0, & s>b .
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The Gaussian binomial theorem gives
+$\prod_{r=0}^{k-1}(1+q^rt)=
+ \sum_{j=0}^k q^{e_j}\gauss{k}{j}_q t^j$.
+At $q=\zeta$ each block of $m$ factors contributes $1-(-t)^m$.
+The product remaining after $a$ blocks has degree $b<m$. A term
+of degree $cm+s$ therefore vanishes if $s>b$. Otherwise its
+coefficient is
+$\binom ac(-1)^{c(m+1)}\zeta^{e_s}\gauss{b}{s}_{\zeta}$.
+The sign is $\zeta^{e_j-e_s}$ by the exponent calculation in
+Lemma~\ref{lem:reduce}. Dividing by $\zeta^{e_j}$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The first assertion is Lemma~\ref{lem:reduce}. In \eqref{eq:conv},
+write $k=am+b$, $j=cm+s$. By Lemma~\ref{lem:lucas}, it suffices to
+sum over $0\le c\le a$, $0\le s\le b$. For each surviving term,
+$k-j=(a-c)m+(b-s)$. The product of the two signs supplied by
+Lemma~\ref{lem:reduce} is $(-1)^{a(m-1)}=\epsilon$, and
+$\zeta^j=\zeta^s$. Hence
+\[
+ \varphi_k(\zeta)=\epsilon
+ \left(\sum_{c=0}^a\binom ac\right)
+ \left(\sum_{s=0}^b\gauss{b}{s}_{\zeta}
+   \zeta^s\alpha_s(\zeta)\alpha_{b-s}(\zeta)\right)
+ =2^a\epsilon\,\varphi_b(\zeta).
+ \qedhere
+\]
+\end{proof}
+
+\section{Evaluations and cyclotomic factors}
+
+\begin{corollary}\label{cor:minusone}
+For each $r\ge0$,
+\[
+ \alpha_{2r}(-1)=\alpha_{2r+1}(-1)=(-1)^r,\qquad
+ \varphi_{2r}(-1)=(-2)^r,\qquad
+ \varphi_{2r+1}(-1)=0.
+\]
+\end{corollary}
+\begin{proof}
+The initial polynomials are $\alpha_0=\alpha_1=\varphi_0=1$ and
+$\varphi_1=1+q$ by \eqref{eq:A} and \eqref{eq:conv}.
+Take $m=2$ in \eqref{eq:root}.
+\end{proof}
+
+\begin{corollary}\label{cor:derivative}
+For all $r\ge0$, $\varphi'_{2r+1}(-1)=(-2)^r$. In particular,
+$1+q$ divides $\varphi_{2r+1}(q)$ exactly once.
+\end{corollary}
+\begin{proof}
+Set $k=2r+1$ and
+$W_j(q)=\gauss{k}{j}_q\alpha_j(q)\alpha_{k-j}(q)$.
+The symmetry $W_j=W_{k-j}$ and the fact that $k$ is odd give
+$\sum_{j=0}^k(-1)^jW'_j(-1)=0$ by pairing $j$ with $k-j$.
+By Lemma~\ref{lem:lucas} and Corollary~\ref{cor:minusone},
+$W_{2a}(-1)=W_{2a+1}(-1)=(-1)^r\binom ra$ for each $0\le a\le r$.
+Upon differentiating \eqref{eq:conv}, the contributions obtained by
+differentiating $q^{2a}$ and $q^{2a+1}$ therefore sum to
+$(-2a+2a+1)(-1)^r\binom ra$.
+Their sum over $a$ is $(-2)^r$, which is nonzero.
+\end{proof}
+
+\begin{corollary}\label{cor:denom}
+Fix $2\le m\le k$, and let $\Phi_m(q)$ be the $m$th cyclotomic
+polynomial. If $k\bmod m\in\{0,1\}$, then $\Phi_m^{\lfloor k/m\rfloor}$
+divides the reduced denominator of $A_k$. The same holds for the
+generating function of $R_k(n)$ whenever $k\bmod m=0$, and whenever
+$k\bmod m=1$ and $m>2$.
+\end{corollary}
+\begin{proof}
+Exactly $\lfloor k/m\rfloor$ factors of $P_k$ vanish at a primitive
+$m$th root $\zeta$, each simply. By Theorem~\ref{thm:main} the
+question of cancellation is determined by $\alpha_b(\zeta)$ or
+$\varphi_b(\zeta)$ for $b=k\bmod m$. In ranks zero and one these are
+$1$ or, for $\varphi_1$, $1+\zeta$, which is nonzero if $m>2$.
+The monomial in \eqref{eq:original} is also nonzero at $\zeta$.
+\end{proof}
+
+In particular the exponent of $\Phi_2(q)=1+q$ in the reduced
+denominator of the generating function for $R_{2r}(n)$ is $r$, and for $R_{2r+1}(n)$ it is
+$\max(0,r-1)$ by Corollary~\ref{cor:derivative}. This settles the
+multiplicity at $-1$ in the general denominator prediction of \cite{SS}.
+
+\section{Parity and the least quasiperiod}
+
+The previously known evaluations at $1$ already control many pole orders.
+For $k\ge1$, Corollary 3.7 and the proof of Theorem 5.4 of
+\cite{SS} give $\alpha_k(1)=1$ and $\varphi_k(1)=2^k$.
+If $\Phi_{p^a}$ for a prime power $p^a$ divides an integer polynomial $H$,
+then $p=\Phi_{p^a}(1)$ divides $H(1)$. Thus every prime-power factor
+of $P_k$ survives with full multiplicity in the denominator of $A_k$,
+and every odd prime-power factor does so in the generating function
+of $R_k(n)$. We determine the remaining prime-power factors using
+self-conjugate partitions.
+
+For an integer polynomial $f$, write $\bar f$ for its reduction modulo
+$2$ and $v(f)$ for its order of vanishing at $q=1$ when it is a nonzero
+rational function over $\mathbb F_2$. In particular a pole has negative
+order. Let $S_k(q)$ count the self-conjugate partitions of
+Durfee-triangle size at most $k$, by their number of cells. For $i\le
+k/2$ write $H_i^{(k)}$ for the set of self-conjugate partitions with
+$\lambda_{i+1}\le k-i$, taking missing rows to have length zero.
+
+\begin{lemma}\label{lem:hooks}
+The series $S_k$ is the generating function of
+$\bigcup_{i=0}^{\lfloor k/2\rfloor}H_i^{(k)}$. An intersection of one
+or more of these sets, whose smallest index is $i$, has generating
+function of the form $N(q)/P_i(q^2)$ with $N\in\Z[q]$.
+\end{lemma}
+\begin{proof}
+A partition with Durfee-triangle size at most $k$ omits some cell
+$(i+1,k+1-i)$ on the outside diagonal of $\delta_{k+1}$, for
+$0\le i\le k$. Omission of this cell is exactly
+$\lambda_{i+1}\le k-i$. Reflection across the main diagonal interchanges
+$i$ and $k-i$, giving the claimed union for self-conjugate shapes.
+
+A self-conjugate partition of Durfee-square size $d$ is uniquely
+specified by its diagonal arm lengths $a_j=\lambda_j-j$, where
+$a_1>\cdots>a_d\ge0$. Its number of cells is $d+2\sum_j a_j$,
+because the diagonal cells, their arms, and the reflected legs partition
+the diagram. For $\lambda\in H_i^{(k)}$ one has $d\le k-i$:
+a larger square would contain the omitted cell. If $d\le i$ all the
+intersection conditions hold automatically and the generating function
+for this $d$ is $q^{d^2}/P_d(q^2)$, by subtracting the minimum
+strict staircase from the arm lengths. If $d>i$, the condition for
+$H_i^{(k)}$ gives $a_{i+1}\le k-2i-1$, bounding the whole suffix
+$a_{i+1},\ldots,a_d$. For any other indexed condition with $j\ge i$,
+$\lambda_{j+1}\le k-j$ is automatic if $j\ge d$ (then
+$\lambda_{j+1}\le d\le j\le k-j$). Otherwise it constrains just the
+suffix entry $a_{j+1}$. For each admissible bounded suffix the top $i$
+strictly decreasing arms above $a_{i+1}$ contribute a fixed monomial
+times $1/P_i(q^2)$. There are finitely many suffixes and values of $d$,
+and every $P_d$ with $d\le i$ divides $P_i$.
+\end{proof}
+
+\begin{theorem}\label{thm:binary}
+For every $k\ge0$, $v(\bar\varphi_k)=\lceil k/2\rceil$.
+\end{theorem}
+\begin{proof}
+For $k=0,1$ this follows from the initial polynomials. For $r\ge1$
+write $U\equiv_r V$ when $U-V$ is a polynomial divided by
+$P_{r-1}(q^2)$, first working over $\mathbb Q$. Inclusion--exclusion
+in Lemma~\ref{lem:hooks} shows that modulo this relation only the
+single central hook $H_r^{(k)}$ contributes for $k=2r$ or $2r+1$.
+At $k=2r$, this hook consists of the shapes of square size $d\le r$.
+At $k=2r+1$ it also includes shapes of square size $r+1$ with last arm
+zero. For these the minimal sequence of arms is $(r,r-1,\ldots,0)$
+and the first $r$ arms can grow by an arbitrary partition with at most
+$r$ parts. Consequently
+\[
+ S_{2r}\equiv_r\frac{q^{r^2}}{P_r(q^2)},\qquad
+ S_{2r+1}\equiv_r\frac{q^{r^2}+q^{(r+1)^2}}{P_r(q^2)},\qquad
+ S_{2r-1}\equiv_r0.
+\]
+All remainders have integer numerators by Lemma~\ref{lem:hooks}.
+Conjugation pairs the non-self-conjugate shapes of each weight and
+each triangle size. Hence the series in \eqref{eq:original} reduces
+modulo $2$ to $S_k-S_{k-1}$. For $k=2r$ or $2r+1$ the latter has,
+modulo the smaller denominator, a single monomial divided by
+$P_r(q^2)$. That monomial equals $1$ at $q=1$, whereas the correction
+has strictly smaller pole order, since $P_r(q^2)/P_{r-1}(q^2)=
+1-q^{2r}$ vanishes there. Thus
+\[
+ v(\bar\varphi_k)=v(\bar P_k(q))-v(\bar P_r(q^2))
+  =v\left(\prod_{\substack{1\le j\le k\\j\ {\rm odd}}}(1-q^j)\right)
+  =\lceil k/2\rceil .
+\]
+The last equality holds because each odd exponent gives a simple zero
+in characteristic two.
+\end{proof}
+
+\begin{corollary}\label{cor:twopower}
+Let $m=2^a$ with $a\ge2$. Then $\Phi_m$ does not divide $\varphi_k$
+for any $k$. If $m\le k$, its full multiplicity $\lfloor k/m\rfloor$
+survives in the reduced denominator of the series for $R_k(n)$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} reduces nonvanishing at a primitive $m$th
+root to $b=k\bmod m$. Put $e=b\bmod 2$. Corollary~\ref{cor:minusone}
+makes $H_b=\varphi_b/(1+q)^e$ an integer polynomial, and
+Theorem~\ref{thm:binary} gives $v(\bar H_b)=\lfloor b/2\rfloor<m/2$.
+If $\Phi_m$ divided $\varphi_b$, it would divide $H_b$ since
+$\Phi_m$ and $1+q$ are distinct irreducibles. This contradicts the
+valuation bound because $\bar\Phi_m=(1+q)^{m/2}$.
+\end{proof}
+
+\begin{theorem}\label{thm:period}
+For $k\ge1$ put $L_k=\operatorname{lcm}(1,\ldots,k)$.
+The least eventual quasiperiod of $[q^n]A_k(q)$ is $L_k$.
+The least eventual quasiperiod of $R_k(n)$ is $L_k$ for $k\ne3$,
+and is $3$ for $k=3$.
+\end{theorem}
+\begin{proof}
+A rational generating function with poles at roots of unity has least
+eventual quasiperiod equal to the least common multiple of the orders
+of its poles. Indeed partial fractions give a quasipolynomial with that
+period. Conversely, summing polynomials on residue classes modulo $T$
+can produce poles only at $T$th roots. The denominators in
+\eqref{eq:original} ensure that $L_k$ is a quasiperiod, as in
+Corollary 5.7 of \cite{SS}. For $A_k$ every prime-power factor of
+$P_k$ survives by the evaluations at $1$. For the series for $R_k$,
+the same argument handles odd prime powers, while
+Corollary~\ref{cor:twopower} handles powers of $2$ at least $4$.
+For $k=2$ the pole at $-1$ survives by Corollary~\ref{cor:minusone}.
+For $k=3$ it cancels by Corollary~\ref{cor:derivative}, leaving poles at primitive cube roots of unity and none at roots of
+even order. For $k=1$ the only pole is at $1$.
+\end{proof}
+
+These results determine the least quasiperiods and the denominator
+multiplicities at prime-power orders. Other composite orders can
+also be handled in the residue classes of Corollary~\ref{cor:denom}.
+The full minimal recurrence orders proposed after Lemma 4.2 of
+\cite{SS} require the remaining composite orders as well.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{1}
+\bibitem{Sagan}
+B.~E.~Sagan, \emph{Congruence properties of $q$-analogs},
+Advances in Mathematics \textbf{95} (1992), 127--143.
+\href{https://doi.org/10.1016/0001-8708(92)90046-N}{doi:10.1016/0001-8708(92)90046-N}.
+
+\bibitem{SS}
+N.~Guru Sharan and A.~Straub,
+\emph{Partitions with Durfee triangles of fixed size},
+Journal of Combinatorial Theory, Series A \textbf{220} (2026), 106158.
+\href{https://doi.org/10.1016/j.jcta.2026.106158}{doi:10.1016/j.jcta.2026.106158}.
+\href{https://arxiv.org/abs/2507.19047}{arXiv:2507.19047}.
+\end{thebibliography}
+\end{document}
