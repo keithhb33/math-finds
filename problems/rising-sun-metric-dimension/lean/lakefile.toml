@@ -1,0 +1,9 @@
+name = "math-claims"
+version = "0.1.0"
+defaultTargets = ["MathClaims"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "MathClaims"
