@@ -1,0 +1,8 @@
+name = "imarkRestricted"
+version = "0.1.0"
+moreLeanArgs = ["-j1"]
+defaultTargets = ["Restricted"]
+
+[[lean_lib]]
+name = "Restricted"
+roots = ["Game", "Guess", "Anchor", "Affine", "Persistence", "SmallData", "SmallBlock0", "SmallBlock1", "SmallBlock2", "SmallBlock3", "SmallBlock4", "SmallBlock5", "SmallBlock6", "SmallBlock7", "SmallBlock8", "Small", "SharpCases1", "SharpCases2", "SharpCases3", "SharpCases4", "SharpLarge", "Convergence", "Witness", "Optimal"]

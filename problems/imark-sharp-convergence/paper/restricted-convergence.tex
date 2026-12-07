@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\mex}{\operatorname{mex}}
+\newcommand{\G}{\mathcal G}
+\title{Restricted convergence in the subtraction--division game\texorpdfstring{\\}{ }$i$-Mark$(\{1,3\},\{2,3\})$}
+\author{Math Finds}
+\date{December 6, 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Restricted convergence in a subtraction--division game\par}
+\medskip
+{\large $i$-Mark$(\{1,3\},\{2,3\})$\par}
+\medskip
+Math Finds\quad$\cdot$\quad December 6, 2026
+\end{center}
+\begin{abstract}
+Nivasch and Rubinstein observed experimentally that, for a specific game
+with nonconvergent unrestricted seeds, a restriction of the admissible seeds
+restores convergence within 26 steps. We prove that the optimal uniform bound is 23 steps, by reducing
+a failure at an arbitrary heap size to a finite system of local constraints.
+The system retains the shared division followers of neighboring positions.
+We also give an elementary synchronization argument on one progression of
+starting heaps. This yields a polynomial-time algorithm for evaluating a heap
+specified in binary.
+\end{abstract}
+
+\section{The question}
+A positive heap of size $m$ can be replaced by $m-1$, by $m-3$ if $m\ge3$,
+and by $m/d$ for $d\in\{2,3\}$ dividing $m$. The empty heap has no moves.
+Write $\G(m)$ for the least nonnegative integer excluded by the values of
+the followers. There are at most four followers and $\G(0)=0$.
+
+Nivasch and Rubinstein proved that unrestricted guesses for this game can
+disagree forever. In the concluding remarks of their paper they report a
+different behavior for seeds at multiples of six with positive first and
+third entries and zero second entry \cite[Sections 5--6]{nr}. We settle
+their stated experimental bound and determine its sharp replacement. Fix $n=6k$, $k\ge1$. For a seed
+$(a,0,b)$ take $1\le a\le4$ and $1\le b\le3$, which covers the possible degrees even when two moves
+have the same destination. Define the guessed word $H$ on offsets $j\ge0$
+by $(H_0,H_1,H_2)=(a,0,b)$ and, for $j\ge3$, by
+\[
+ H_j=\mex\left(\{H_{j-1},H_{j-3}\}\cup
+  \left\{\G((n+j)/d):d\in\{2,3\},\ d\mid n+j\right\}\right).
+\]
+The division followers always use the true sequence. The starting heap zero
+admits no restricted seed under the authors' degree bound.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge1$ and every restricted seed at $6k$, we have
+$H_j=\G(6k+j)$ for every $j\ge23$. The constant 23 is optimal.
+\end{theorem}
+Three consecutive agreements propagate by induction in the recurrence,
+so it suffices to prove the upper bound at $j=23,24,25$. For sharpness,
+start at $n=143382=6\cdot23897$ with seed $(2,0,2)$. Exact recurrence
+evaluation gives the following values.\[
+\begin{array}{c|rrrr}
+j&22&23&24&25\\ \hline
+H_j &2&0&1&0\\
+\G(n+j)&3&0&1&0
+\end{array}
+\]
+The disagreement at offset 22 rules out every smaller uniform bound.
+
+\section{A residue invariant}
+\begin{lemma}\label{lem:dom}
+For $m\ge18$ the table gives a containing set for $\G(m)$.
+\[
+\begin{array}{cc}
+\toprule
+m & \mathcal{G}(m)\in\\
+\midrule
+1,5\pmod 6 & \{0\}\\
+2\pmod 6 & \{1,2\}\\
+4\pmod 6 & \{1,2,3\}\\
+0\pmod 6 & \{1,2,3,4\}\\
+3,15\pmod {18} & \{1,2,3\}\\
+9\pmod {18} & \{0,1,2,3\}\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The values at $6,7,8$ are $3,0,2$. From this point every even position
+has a zero subtraction follower and every position congruent to $1$ or $5$
+modulo six has two positive even subtraction followers and no division
+follower. A simultaneous induction gives positivity at the even positions
+and zero in the two indicated odd classes. At residue $2$ modulo six
+both subtraction followers are zero, leaving a single division move;
+this gives the upper bound two. For $m\equiv3,15\pmod{18}$,
+$m/3\equiv1,5\pmod6$, respectively, so the division follower is zero
+once $m/3\ge6$. The remaining upper bounds follow by counting followers.
+\end{proof}
+
+\section{Finite certificate for the uniform bound}
+For $1\le k<648$, direct forward evaluation covers all twelve seeds.
+There are $647\cdot12=7764$ seed instances. Heap $3907=6\cdot647+25$
+is the largest required index. For every remaining $k$ write
+$k=648(q+1)+r$ with $q\ge0$ and $0\le r<648$.
+The start $n$ is the affine form $3888q+3888+6r$.
+The following construction is independent of $q$.
+
+For a fixed $r$ start with the window $[n+3,n+25]$. For each current window
+$[u,v]$ form both division windows
+\[
+ [\lceil u/d\rceil-2,\lfloor v/d\rfloor],\qquad d=2,3.
+\]
+Perform this operation twice. Impose the exact game recurrence at every
+position in the first and second generations of division windows. Introduce
+one unknown per distinct affine position, including the subtraction
+and division followers used in those equations, and impose
+Lemma~\ref{lem:dom} on every unknown. Thus two occurrences of the same
+affine form use the same value, even when their paths include the divisions
+in different orders.
+
+Every coefficient that occurs has the form $3888/(2^i3^j)$ with
+$i+j\le3$ and is an integer divisible by 18. Each remainder test and
+rounding operation can consequently be performed on the constant term.
+Every actual position where a range is imposed is at least 18. These
+properties also follow from the assertions in the verifier for each of
+the 648 classes.
+
+Finally introduce two candidate rows of length 26. Give each its own seed,
+then impose the guessed recurrence using the same actual variables for its
+division followers. Ask whether the rows differ at any of the three target
+offsets. These are finite systems over values $0,\ldots,4$. To encode a
+mex of $t$ options, check absence of $0,\ldots,t-1$ in ascending order,
+returning the first missing value or $t$ if they are all present.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+All 648 systems are unsatisfiable with the disagreement condition.
+The accompanying verifier emits each instance separately in SMT-LIB
+and performs the finite initial computation. Removing the disagreement
+condition makes every instance satisfiable. For any $q$, the true Grundy
+values at the named positions satisfy all local constraints, by the game
+recurrence and Lemma~\ref{lem:dom}. Any two actual guessed rows supply the
+remaining variables. A disagreement would therefore give a satisfying
+assignment to one of the systems. One allowed seed is the true triple,
+by the zero and positivity properties from position six onwards. Hence
+every restricted row agrees with the true sequence at the three offsets.
+The propagation argument proves the upper bound for all later positions.
+The explicit witness above proves optimality.
+\end{proof}
+
+An independent formalization compares a guessed row directly to the genuine
+row. It covers the infinite tail with twelve progressions for $k-648$,
+of moduli 6, 12 and 36. Each progression gives a finite bit-vector
+implication. Its assumptions are instantiated with the proved game
+recurrence and residue bounds, and the standard Lean 4.19 bit-vector
+decision procedure checks an LRAT certificate. The finite prefix and
+the offset-22 witness have separate exact checks. The two verification
+routes use different progressions and different local constraints.
+
+\section{A polynomial-time algorithm}
+There is also a direct algorithm using just one progression of starting
+heaps. Let $s=54h+6$ with $h\ge1$. Then
+$(s+3)/3=18h+3$ has positive value by Lemma~\ref{lem:dom}. At $s+3$
+the two subtraction options are the positive seed entries, so its
+guessed value is zero. At $s+4$ the two subtraction options both have
+value zero, and the remaining option is a true division follower; its
+value is therefore independent of the seed and positive. At $s+5$ both
+subtraction options have positive value and division is unavailable.
+The guess is zero. Three consecutive agreements now force the entire
+later row. This proves synchronization after three steps on this progression.
+
+For $v\ge65$, take the largest $s$ on this progression with $s+5\le v$.
+Initialize the three positions at $s+3,s+4,s+5$ by the preceding formulas,
+then compute forward to $v$ using recursive calls for the division followers. Compute smaller $v$ directly and memoize by
+heap size. Each recursive call has the form $v'=(v-h)/d$, with
+$0\le h\le54$ and $d\in\{2,3\}$. Indeed $v-s\le58$, and the earliest required
+division follower occurs at offset 4. Along a path let $P$ be the product of the divisors.
+If the initial input was $N$, the displacement $e=N/P-v$ starts at zero.
+After a call it is $(e+h)/d$, so $0\le e\le54$ throughout. All reached
+heaps are positive for $N\ge65$, hence $P\le N$. For each
+$P=2^i3^j\le N$ at most 55 integer heaps lie in the implied interval.
+Thus the algorithm evaluates $O((1+\log N)^2)$ distinct heaps.
+The work at each heap consists of a bounded number of operations on
+$O(1+\log N)$-bit integers and dictionary queries. Balanced-tree
+memoization gives a deterministic polynomial bit-complexity bound.
+
+\begin{thebibliography}{9}
+\bibitem{nr}
+G. Nivasch and O. Rubinstein,
+A convergence technique for the game $i$-MARK,
+\emph{Theoretical Computer Science} \textbf{1057} (2025), 115557.
+\href{https://doi.org/10.1016/j.tcs.2025.115557}{doi:10.1016/j.tcs.2025.115557}.
+Author manuscript: \href{https://arxiv.org/abs/2503.23196}{arXiv:2503.23196}.
+\end{thebibliography}
+\end{document}
